@@ -7,3 +7,4 @@ importFrom(robustbase, scaleTau2)
 
 export(Gmedian,kGmedian,GmedianCov,Weiszfeld,WeiszfeldCov)  
 
+importFrom("stats", "kmeans", "median")

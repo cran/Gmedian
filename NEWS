@@ -1,3 +1,13 @@
+Changes to version 1.2.8
+
+   - Fix a bug in function 'kGmedian': the square root of the Euclidean distances was taken twice. The centres were not converging to the geometric medians of the clusters, and 'withinsrs' was not the within-cluster sum of norms (which is also used to choose among the 'nstart' runs). Results differ from those of previous versions. Thanks to Erich Schubert for the report.
+
+   - The default value of 'gamma' in 'kGmedian' is now NULL: it is chosen according to the scale of the data. The value used is returned in the new component 'gamma'.
+
+   - Add an 'Authors@R' field and remove the obsolete call to 'Rcpp:::LdFlags' in 'Makevars.win'.
+
+   - Fix an error in 'kGmedian' with one cluster or univariate data when 'nstart' >= 2.
+
 Change to version 1.2.6
 
    - allow for k=n-1 in function 'kGmedian' (with k => 2)

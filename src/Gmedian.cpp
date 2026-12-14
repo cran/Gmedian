@@ -135,7 +135,7 @@ Rcpp::NumericMatrix MedianCovMatRowP_rcpp(const arma::mat  X, const arma::rowvec
     for(i = 0; i < n; i++) { /* boucle sur les individus */
         best = R_PosInf;
         for(j = 0; j < k; j++) {  /*calcul du centre le plus proche*/
-            dd = arma::norm(X.row(i)-centersrm.row(j))/sqrt(double(p));
+            dd = arma::norm(X.row(i)-centersrm.row(j));
           if(dd < best) {
 		best = dd;
 		inew = j+1;
@@ -146,7 +146,7 @@ Rcpp::NumericMatrix MedianCovMatRowP_rcpp(const arma::mat  X, const arma::rowvec
     /* mise a jour de RM*/
     /*for(c = 0; c < p; c++)*/
         if (best>0){
-        poids = gamma/(pow(double(nc[it]),alph)*sqrt(best));
+        poids = gamma*sqrt(double(p))/(pow(double(nc[it]),alph)*best);
         centersrm.row(it) +=   (X.row(i) - centersrm.row(it))*poids;
         }
         nc(it)++; /* incrementation de la taille de la classe */
@@ -166,7 +166,7 @@ Rcpp::NumericMatrix MedianCovMatRowP_rcpp(const arma::mat  X, const arma::rowvec
     for(i = 0; i < ntot; i++) {
 	best = R_PosInf;
 	for(j = 0; j < k; j++) { /*calcul du centre j le plus proche*/
-        dd = arma::norm(Xtot.row(i)-centersav.row(j))/sqrt(double(p));
+        dd = arma::norm(Xtot.row(i)-centersav.row(j));
 
         if(dd < best) {
 		best = dd;
@@ -176,7 +176,7 @@ Rcpp::NumericMatrix MedianCovMatRowP_rcpp(const arma::mat  X, const arma::rowvec
 	 clind(i) = inew; /* affectation de l'ind. dans la nouvelle classe */
 	 it = clind(i) - 1; /* numero de la classe */
 	 nc(it)++;
-	wss(it) += sqrt(best);
+	wss(it) += best;
 	}
 // Returns ;
     Rcpp::List ret ;

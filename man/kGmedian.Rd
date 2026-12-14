@@ -5,13 +5,13 @@
 The procedure is similar to the \code{\link[stats]{kmeans}} clustering technique performed recursively with the \code{MacQueen} algorithm. The advantage of the kGmedian algorithm compared to MacQueen strategy is that it deals with sum of norms instead of sum of squared norms, ensuring a more robust behaviour against outlying values. 
 }
 \usage{
-kGmedian(X, ncenters=2, gamma=1, alpha=0.75, nstart = 10, nstartkmeans = 10, 
+kGmedian(X, ncenters=2, gamma=NULL, alpha=0.75, nstart = 10, nstartkmeans = 10, 
 iter.max = 20)
 }
 \arguments{
 \item{X}{matrix, with n observations (rows) in dimension d (columns).}
 \item{ncenters}{Either the number of clusters, say k, or a set of initial (distinct) cluster centres. If a number, the initial centres are chosen as the output of the \code{\link[stats]{kmeans}} function computed with the \code{MacQueen} algorithm.}
-\item{gamma}{Value of the constant controling the descent steps (see details).}
+\item{gamma}{Value of the constant controlling the descent steps (see details). If \code{NULL} (default), it is chosen according to the scale of the data.}
 \item{alpha}{Rate of decrease of the descent steps.}
 \item{nstart}{Number of times the algorithm is ran, with  random sets of initialization centers chosen among the observations.}
 \item{nstartkmeans}{Number of initialization points in the \code{\link[stats]{kmeans}} function for choosing the starting point of \code{kGmedian}.}
@@ -19,12 +19,16 @@ iter.max = 20)
 }
 \details{
 See Cardot, Cenac and Monnez (2012).
+
+At the \eqn{n}-th update of a centre, this centre moves towards the new observation by a distance equal to \eqn{\gamma \sqrt{d} / n^{\alpha}}{gamma*sqrt(d)/n^alpha}, where \eqn{d} is the number of columns of \code{X}.
+When \code{gamma} is \code{NULL}, it is set to \eqn{r / (2 \sqrt{d})}{r/(2*sqrt(d))}, where \eqn{r} is the median distance between the observations (at most 10000 of them, regularly spaced) and their closest initial centre.
 }
 \value{
 \item{cluster}{A vector of integers (from 1:k) indicating the cluster to which each point is allocated.}
 \item{centers}{A matrix of cluster centres.}
 \item{withinsrs}{Vector of within-cluster sum of norms, one component per cluster.}
 \item{size}{The number of points in each cluster.}
+\item{gamma}{The value of the constant used for the descent steps.}
 }
 \references{
 Cardot, H., Cenac, P. and Monnez, J-M. (2012). A fast and recursive algorithm for clustering large datasets with k-medians.  \emph{Computational Statistics and Data Analysis}, 56, 1434-1449.

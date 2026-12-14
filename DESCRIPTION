@@ -1,16 +1,21 @@
 Package: Gmedian
 Type: Package
 Title: Geometric Median, k-Medians Clustering and Robust Median PCA
-Version: 1.2.7
-Date: 2022-08-06
-Author: Herve Cardot
-Maintainer: Herve Cardot <herve.cardot@u-bourgogne.fr>
+Version: 1.2.8
+Date: 2026-12-13
+Authors@R: c(person(given = "Herve", family = "Cardot",
+                    role = c("aut", "cre"),
+                    email = "herve.cardot@u-bourgogne.fr"),
+             person(given = "Erich", family = "Schubert", role = "ctb"))
 Description: Fast algorithms for robust estimation with large samples of multivariate observations. Estimation of the geometric median, robust k-Gmedian clustering, and robust PCA based on the Gmedian covariation matrix.
 License: GPL (>= 2)
 Depends: R (>= 3.0.0)
-Imports: Rcpp (>= 0.12.6), RSpectra, robustbase
+Imports: stats, Rcpp (>= 0.12.6), RSpectra, robustbase
 LinkingTo: Rcpp, RcppArmadillo, RSpectra
 NeedsCompilation: yes
-Packaged: 2022-06-08 13:22:37 UTC; hcardot
+Packaged: 2026-12-14 08:34:35 UTC; root
+Author: Herve Cardot [aut, cre],
+  Erich Schubert [ctb]
+Maintainer: Herve Cardot <herve.cardot@u-bourgogne.fr>
 Repository: CRAN
-Date/Publication: 2022-06-08 14:00:02 UTC
+Date/Publication: 2026-12-14 17:30:48 UTC
